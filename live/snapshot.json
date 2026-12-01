@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30 20:44",
+ "generated": "2026-12-01 11:25",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,7 +8,7 @@
  },
  "err": {},
  "crossing": {
-  "updated": "20:40",
+  "updated": "11:25",
   "rows": [
    {
     "code": "LWS",
@@ -76,13 +76,13 @@
   ]
  },
  "weather": {
-  "temp": 23,
-  "humidity": 75,
-  "uv": null,
-  "uvDesc": null,
+  "temp": 24,
+  "humidity": 70,
+  "uv": 2,
+  "uvDesc": "低",
   "warnings": [],
-  "situation": "现时影响广东沿岸的东北季候风正逐渐缓和，该区天色大致良好。",
-  "forecast": "大致天晴。明早市区最低气温约22度，新界再低两三度。日间最高气温约26度。吹和缓偏东风。",
+  "situation": "高空反气旋正影响广东沿岸，该区天色大致良好。",
+  "forecast": "大致天晴。吹和缓偏东风。",
   "updated": "08:00",
   "days": [
    {
@@ -142,10 +142,10 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "16:30"
+  "fndUpdated": "09:50"
  },
  "tunnel": {
-  "updated": "20:42",
+  "updated": "11:24",
   "rows": [
    {
     "key": "CH",
@@ -159,7 +159,7 @@
     "key": "EH",
     "name": "东隧",
     "dest": "往九龙东",
-    "min": "9",
+    "min": "10",
     "txt": "畅通",
     "lv": "ok"
    },
@@ -167,7 +167,7 @@
     "key": "WH",
     "name": "西隧",
     "dest": "往西九龙",
-    "min": "9",
+    "min": "10",
     "txt": "畅通",
     "lv": "ok"
    }
