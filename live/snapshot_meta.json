@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-08 12:49",
+ "generated": "2026-12-09 00:08",
  "sources": {
-  "crossing": "12:45",
+  "crossing": "00:05",
   "weather": "08:00",
-  "tunnel": "12:46"
+  "tunnel": "00:06"
  },
  "ok": {
   "crossing": true,
