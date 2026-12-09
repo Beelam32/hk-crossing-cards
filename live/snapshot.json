@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 00:08",
+ "generated": "2026-12-09 09:59",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,25 +8,25 @@
  },
  "err": {},
  "crossing": {
-  "updated": "00:05",
+  "updated": "09:55",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "LSC",
     "name": "福田",
     "hours": "06:30–22:30",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HGP",
@@ -41,28 +41,28 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HYW",
     "name": "莲塘",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "MKT",
     "name": "文锦渡",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HZM",
@@ -76,19 +76,22 @@
   ]
  },
  "weather": {
-  "temp": 26,
-  "humidity": 91,
-  "uv": null,
-  "uvDesc": null,
-  "warnings": [],
-  "situation": "潮湿偏南气流昨日为广东沿岸带来骤雨。本港昨日大致多云，有几阵骤雨，早上沿岸有雾，横澜岛的能见度曾下降至500米以下。下午部分时间天色明朗。此外，一道静止锋昨早于华南北部发展为冷锋及逐渐向南移动，并为广东内陆带来雷雨。预料该冷锋会在今日横过广东沿岸，该区雨势有时颇大及有雷暴。受随后的东北季候风及广阔云雨带影响，未来一两日该区显著转凉，多云有雨，风势较大。",
-  "forecast": "多云，有几阵骤雨，能见度较低。稍后显著较凉，气温由初时约26度下降至晚上市区最低约20度，新界再低两三度。骤雨逐渐增多，日间雨势有时颇大及可能有雷暴。吹和缓东南风，渐转吹和缓至清劲东北风。",
+  "temp": 24,
+  "humidity": 93,
+  "uv": 0,
+  "uvDesc": "低",
+  "warnings": [
+   "暴雨警告信号",
+   "雷暴警告"
+  ],
+  "situation": "强雷雨区正影响珠江口一带。同时，香港天文台总部录得雷暴，是自1947年有完整记录以来十二月份的首次。此外，现时位于广东内陆的一道冷锋会在今日横过沿岸地区。",
+  "forecast": "多云，间中有骤雨及几阵狂风雷暴，雨势有时颇大。稍后显著较凉，晚上市区最低气温约20度，新界再低两三度。能见度较低。吹和缓东南风，渐转吹和缓至清劲东北风。",
   "updated": "08:00",
   "days": [
    {
     "date": "20261209",
     "week": "星期三",
-    "txt": "多云，有几阵骤雨，能见度较低。骤雨逐渐增多，日间雨势有时颇大及可能有雷暴。稍后显著较凉。",
+    "txt": "多云，间中有骤雨及几阵狂风雷暴，雨势有时颇大。能见度较低。稍后显著较凉。",
     "max": 26,
     "min": 20,
     "psr": "高"
@@ -142,34 +145,34 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "00:00"
+  "fndUpdated": "06:15"
  },
  "tunnel": {
-  "updated": "00:06",
+  "updated": "09:57",
   "rows": [
    {
     "key": "CH",
     "name": "红隧",
     "dest": "往红磡",
-    "min": "4",
-    "txt": "畅通",
-    "lv": "ok"
+    "min": "8",
+    "txt": "繁忙",
+    "lv": "warn"
    },
    {
     "key": "EH",
     "name": "东隧",
     "dest": "往九龙东",
-    "min": "9",
-    "txt": "畅通",
-    "lv": "ok"
+    "min": "11",
+    "txt": "繁忙",
+    "lv": "warn"
    },
    {
     "key": "WH",
     "name": "西隧",
     "dest": "往西九龙",
-    "min": "9",
-    "txt": "畅通",
-    "lv": "ok"
+    "min": "12",
+    "txt": "繁忙",
+    "lv": "warn"
    }
   ],
   "origin": "灣仔 · 黃泥涌道（北行）"
