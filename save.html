@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>香港活动日历 · 存图中心</title>
+<meta name="description" content="所有卡图一键浏览，手机长按存入相簿">
+<style>
+:root{
+  --bg:#0F1B2D; --panel:#1A2A40; --panel2:#22344E; --line:#2E4260;
+  --fg:#F0F4F8; --muted:#94A6BE; --accent:#5EC8FA; --gold:#F0B642;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%;padding-bottom:60px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+h1{margin:0 0 6px;font-size:21px;font-weight:700}
+h1 span{color:var(--accent)}
+.tip{background:linear-gradient(135deg,#1E3A5F,#22344E);border:1px solid var(--accent);
+  border-radius:12px;padding:12px 14px;margin:12px 0 16px;font-size:13.5px;color:#DCEBFA}
+.tip b{color:var(--gold)}
+.tip .step{display:inline-block;background:var(--accent);color:#0F1B2D;border-radius:6px;
+  padding:0 7px;font-weight:700;margin:0 2px}
+.search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--fg);font-size:15px;font-family:inherit;margin-bottom:14px}
+.search::placeholder{color:var(--muted)}
+.meta{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.set{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:10px;overflow:hidden}
+.set>h2{margin:0;font-size:15px;font-weight:600;padding:13px 15px;cursor:pointer;
+  display:flex;align-items:center;gap:9px;list-style:none}
+.set>h2::-webkit-details-marker{display:none}
+.set>h2 .n{color:var(--muted);font-size:12px;font-weight:400;margin-left:auto}
+.set>h2 .arw{color:var(--accent);transition:.2s;font-size:12px}
+.set[open]>h2 .arw{transform:rotate(90deg)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 13px 14px}
+.grid a{display:block;background:var(--panel2);border-radius:9px;overflow:hidden;
+  border:1px solid var(--line);text-decoration:none;color:inherit}
+.grid img{width:100%;height:auto;display:block;aspect-ratio:3/4;object-fit:cover;background:#0B1420}
+.grid .cap{font-size:11.5px;color:var(--muted);padding:6px 8px;word-break:break-all}
+.copy-btn{display:inline-block;margin:0 13px 12px;padding:6px 12px;font-size:12.5px;
+  background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:7px;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:24px;line-height:1.8}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;
+  align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:82vh;border-radius:8px}
+.lightbox .hint{color:var(--gold);font-size:13px;margin-top:14px;text-align:center}
+.lightbox .close{position:absolute;top:14px;right:18px;font-size:26px;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>香港活动日历 · <span>存图中心</span></h1>
+  <div class="tip">
+    <b>存图方法：</b>用手机浏览器（Safari / Chrome）打开 → 长按图片 → <span class="step">存储到照片</span>。
+    <br>点图片可放大，放大后长按一样存得到。所有卡图永久喺呢度，唔使逐次 email。
+  </div>
+</header>
+<input id="q" class="search" type="search" placeholder="搜索卡名 / 日期，例如 跨年、nye、20261231、鹤咀">
+<div class="meta" id="meta">载入中…</div>
+<div id="list"></div>
+<div class="foot">
+  图片来自 hk-crossing-cards 图库（raw 直链）· 封面 AI 示意图已标注非实拍<br>
+  数据来自 manifest.json · 每秒自动检查更新
+</div>
+</div>
+
+<div class="lightbox" id="lb">
+  <span class="close" id="lbc">✕</span>
+  <img id="lbi" src="" alt="">
+  <div class="hint">长按图片 → 存储到照片　·　点 ✕ 返回</div>
+</div>
+
+<script>
+const RAW = 'https://raw.githubusercontent.com/Beelam32/hk-crossing-cards/main/';
+const MURL = 'https://beelam32.github.io/hk-crossing-cards/manifest.json';
+let DATA = null;
+
+function fmtDate(key){
+  const m = key.match(/(20\d{6})/);
+  return m ? m[1].slice(0,4)+'-'+m[1].slice(4,6)+'-'+m[1].slice(6,8) : '';
+}
+
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function render(filter){
+  if(!DATA) return;
+  const q = (filter||'').trim().toLowerCase();
+  let sets = DATA.sets || [];
+  if(q) sets = sets.filter(s => (s.key+' '+(s.title||'')+' '+(s.cards||[]).join(' ')).toLowerCase().includes(q));
+  document.getElementById('meta').textContent =
+    '共 '+DATA.count+' 张图 · '+ (DATA.sets||[]).length +' 套' + (q ? ' · 找到 '+sets.length+' 套' : '');
+  const list = document.getElementById('list');
+  if(!sets.length){ list.innerHTML='<div class="empty">搵唔到，换个关键词试试</div>'; return; }
+  // 新嘅排前
+  sets = sets.slice().reverse();
+  list.innerHTML = sets.map((s,i)=>{
+    const cards = s.cards||[];
+    const imgs = cards.map(c=>{
+      const src = RAW + (c.startsWith('output/')?c:'output/'+c);
+      return '<a href="'+src+'" target="_blank" rel="noopener" onclick="zoom(event,this.href)">'+
+             '<img loading="lazy" src="'+src+'" alt="'+esc(c)+'">'+
+             '<div class="cap">'+esc(c.replace(/^.*\//,''))+'</div></a>';
+    }).join('');
+    const d = fmtDate(s.key);
+    const open = i<3 ? ' open' : ''; // 最新 3 套展开
+    return '<details class="set"'+open+'><h2>▸ '+esc(s.title||s.key)+
+      ' <span class="n">'+cards.length+' 图'+(d?' · '+d:'')+'</span></h2>'+
+      '<div class="grid">'+imgs+'</div></details>';
+  }).join('');
+}
+
+function load(){
+  fetch(MURL+'?t='+Date.now()).then(r=>r.json()).then(d=>{
+    DATA=d; render(document.getElementById('q').value);
+  }).catch(e=>{ document.getElementById('meta').textContent='载入失败：'+e.message; });
+}
+
+document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+const lb=document.getElementById('lb'), lbi=document.getElementById('lbi');
+function zoom(ev,src){ ev.preventDefault(); lbi.src=src; lb.classList.add('on'); }
+document.getElementById('lbc').onclick=()=>{lb.classList.remove('on');lbi.src='';};
+lb.onclick=(e)=>{ if(e.target===lb){lb.classList.remove('on');lbi.src='';} };
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');lbi.src='';}});
+load();
+</script>
+</body>
+</html>
