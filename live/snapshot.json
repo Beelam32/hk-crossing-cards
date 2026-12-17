@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 06:50",
+ "generated": "2026-12-17 10:56",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,7 +8,7 @@
  },
  "err": {},
  "crossing": {
-  "updated": "06:50",
+  "updated": "10:54",
   "rows": [
    {
     "code": "LWS",
@@ -50,19 +50,19 @@
     "code": "HYW",
     "name": "莲塘",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "MKT",
     "name": "文锦渡",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HZM",
@@ -76,21 +76,21 @@
   ]
  },
  "weather": {
-  "temp": 19,
-  "humidity": 81,
-  "uv": null,
-  "uvDesc": null,
+  "temp": 20,
+  "humidity": 77,
+  "uv": 0.6,
+  "uvDesc": "低",
   "warnings": [],
-  "situation": "东北季候风正影响广东沿岸。本港方面，今早新界普遍清凉，气温降至17度以下。同时，一道广阔云带覆盖广东。",
-  "forecast": "大致多云，有一两阵雨。日间最高气温约21度。吹和缓至清劲东北风，离岸及高地间中吹强风。",
+  "situation": "东北季候风正影响广东沿岸。同时，一道广阔云带覆盖广东。",
+  "forecast": "大致多云，今晚有一两阵微雨。吹和缓至清劲东北风，晚上离岸及高地间中吹强风。",
   "updated": "08:00",
   "days": [
    {
     "date": "20261217",
     "week": "星期四",
-    "txt": "大致多云，有一两阵雨。",
-    "max": 21,
-    "min": 18,
+    "txt": "大致多云，晚上有一两阵微雨。",
+    "max": 22,
+    "min": 19,
     "psr": "低"
    },
    {
@@ -98,7 +98,7 @@
     "week": "星期五",
     "txt": "大致多云，有几阵雨。",
     "max": 22,
-    "min": 18,
+    "min": 19,
     "psr": "中低"
    },
    {
@@ -142,24 +142,24 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "03:50"
+  "fndUpdated": "09:50"
  },
  "tunnel": {
-  "updated": "06:50",
+  "updated": "10:56",
   "rows": [
    {
     "key": "CH",
     "name": "红隧",
     "dest": "往红磡",
-    "min": "4",
-    "txt": "畅通",
-    "lv": "ok"
+    "min": "7",
+    "txt": "繁忙",
+    "lv": "warn"
    },
    {
     "key": "EH",
     "name": "东隧",
     "dest": "往九龙东",
-    "min": "9",
+    "min": "10",
     "txt": "畅通",
     "lv": "ok"
    },
@@ -167,7 +167,7 @@
     "key": "WH",
     "name": "西隧",
     "dest": "往西九龙",
-    "min": "9",
+    "min": "11",
     "txt": "畅通",
     "lv": "ok"
    }
