@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 23:56",
+ "generated": "2026-12-18 04:13",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,16 +8,16 @@
  },
  "err": {},
  "crossing": {
-  "updated": "23:54",
+  "updated": "04:10",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "LSC",
@@ -41,10 +41,10 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "HYW",
@@ -76,22 +76,22 @@
   ]
  },
  "weather": {
-  "temp": 21,
-  "humidity": 88,
+  "temp": 20,
+  "humidity": 91,
   "uv": null,
   "uvDesc": null,
   "warnings": [],
-  "situation": "东北季候风今日影响广东沿岸，一道广阔云带亦覆盖广东。本港今日大致多云，早上新界普遍清凉。日间短暂时间有阳光。预料季候风会在明日继续影响广东沿岸，而广阔云带会为该区带来几阵雨。此外，一道冷锋会在星期六横过华南沿岸，该区气温显著下降及有雨。",
-  "forecast": "大致多云，有几阵雨。市区最低气温约19度，新界再低两三度。日间最高气温约22度。吹和缓至清劲东至东北风，初时离岸及高地间中吹强风。",
+  "situation": "一道云雨带正覆盖广东沿岸。同时，东北季候风影响该区。",
+  "forecast": "大致多云，有几阵雨，初时部分地区雨势较为频密。市区最低气温约19度，新界再低两三度。日间最高气温约22度。吹和缓至清劲东至东北风，初时离岸及高地间中吹强风。",
   "updated": "08:00",
   "days": [
    {
     "date": "20261218",
     "week": "星期五",
-    "txt": "大致多云，有几阵雨。",
+    "txt": "大致多云，有几阵雨，初时部分地区雨势较为频密。",
     "max": 22,
     "min": 19,
-    "psr": "中低"
+    "psr": "中"
    },
    {
     "date": "20261219",
@@ -142,16 +142,16 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "16:30"
+  "fndUpdated": "00:50"
  },
  "tunnel": {
-  "updated": "23:56",
+  "updated": "04:12",
   "rows": [
    {
     "key": "CH",
     "name": "红隧",
     "dest": "往红磡",
-    "min": "5",
+    "min": "4",
     "txt": "畅通",
     "lv": "ok"
    },
