@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 04:26",
+ "generated": "2026-12-19 07:48",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,25 +8,25 @@
  },
  "err": {},
  "crossing": {
-  "updated": "04:24",
+  "updated": "07:44",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "LSC",
     "name": "福田",
     "hours": "06:30–22:30",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HGP",
@@ -41,28 +41,28 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HYW",
     "name": "莲塘",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "MKT",
     "name": "文锦渡",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HZM",
@@ -77,12 +77,12 @@
  },
  "weather": {
   "temp": 20,
-  "humidity": 89,
+  "humidity": 88,
   "uv": null,
   "uvDesc": null,
   "warnings": [],
-  "situation": "一道云雨带正覆盖广东沿岸。此外，位于广东内陆的一道冷锋正逐渐向南移动，预料会在今日横过沿岸地区。",
-  "forecast": "多云，有几阵雨。吹和缓偏北风。初时气温约20度，日间风势增强，雨势渐转频密，气温显著下降，晚上市区最低约13度，多处地区寒冷，气温再低两三度。",
+  "situation": "位于广东内陆的一道冷锋正逐渐向南移动，预料会在今日横过沿岸地区。此外，一道云雨带正覆盖华南。",
+  "forecast": "多云，有几阵雨。初时气温约19度。吹和缓偏北风，日间风势增强，雨势渐转频密，气温显著下降，晚上市区最低约13度，多处地区寒冷，气温再低两三度。",
   "updated": "08:00",
   "days": [
    {
@@ -145,7 +145,7 @@
   "fndUpdated": "00:00"
  },
  "tunnel": {
-  "updated": "04:25",
+  "updated": "07:48",
   "rows": [
    {
     "key": "CH",
