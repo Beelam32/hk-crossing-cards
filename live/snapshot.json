@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 23:08",
+ "generated": "2026-12-20 03:13",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,16 +8,16 @@
  },
  "err": {},
  "crossing": {
-  "updated": "23:04",
+  "updated": "03:04",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "LSC",
@@ -41,10 +41,10 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "HYW",
@@ -77,23 +77,23 @@
  },
  "weather": {
   "temp": 13,
-  "humidity": 81,
+  "humidity": 76,
   "uv": null,
   "uvDesc": null,
   "warnings": [
    "寒冷天气警告",
    "强烈季候风信号"
   ],
-  "situation": "强烈冬季季候风正影响广东沿岸。本港方面，傍晚新界气温下降至12度左右。此外，一道云雨带覆盖广东。",
-  "forecast": "天气转冷。明早市区最低气温约11度，高地及新界部分地区严寒。今晚及明早多云及有几阵雨。明日日间渐转天晴干燥，最高气温约15度。吹清劲北风，离岸吹强风，明日初时高地达烈风程度。",
+  "situation": "强烈冬季季候风正为广东沿岸带来寒冷的天气。同时，一道云雨带覆盖华南。",
+  "forecast": "早晚寒冷，市区最低气温约10度，高地及新界部分地区严寒。初时多云及有几阵雨。日间渐转天晴干燥，最高气温约15度。吹清劲至强风程度北风，初时离岸及高地间中吹烈风。",
   "updated": "08:00",
   "days": [
    {
     "date": "20261220",
     "week": "星期日",
-    "txt": "早晚寒冷。早上多云及有几阵雨。日间渐转天晴干燥。",
+    "txt": "早晚寒冷。初时多云及有几阵雨。日间渐转天晴干燥。",
     "max": 15,
-    "min": 11,
+    "min": 10,
     "psr": "低"
    },
    {
@@ -145,24 +145,24 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "16:30"
+  "fndUpdated": "00:50"
  },
  "tunnel": {
-  "updated": "23:07",
+  "updated": "03:12",
   "rows": [
    {
     "key": "CH",
     "name": "红隧",
     "dest": "往红磡",
-    "min": "7",
-    "txt": "繁忙",
-    "lv": "warn"
+    "min": "4",
+    "txt": "畅通",
+    "lv": "ok"
    },
    {
     "key": "EH",
     "name": "东隧",
     "dest": "往九龙东",
-    "min": "9",
+    "min": "8",
     "txt": "畅通",
     "lv": "ok"
    },
