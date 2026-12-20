@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20 06:25",
+ "generated": "2026-12-20 09:15",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,25 +8,25 @@
  },
  "err": {},
  "crossing": {
-  "updated": "06:20",
+  "updated": "09:10",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "LSC",
     "name": "福田",
     "hours": "06:30–22:30",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HGP",
@@ -41,28 +41,28 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HYW",
     "name": "莲塘",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "MKT",
     "name": "文锦渡",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HZM",
@@ -77,22 +77,23 @@
  },
  "weather": {
   "temp": 11,
-  "humidity": 86,
-  "uv": null,
-  "uvDesc": null,
+  "humidity": 71,
+  "uv": 0.4,
+  "uvDesc": "低",
   "warnings": [
    "寒冷天气警告",
-   "强烈季候风信号"
+   "强烈季候风信号",
+   "火灾危险警告"
   ],
-  "situation": "强烈冬季季候风正为广东沿岸带来寒冷的天气。截至上午五时三十分，天文台录得最低气温10.5度，是入冬以来的最低纪录。此外，预料现时覆盖华南的云雨带会逐渐远离珠江口一带。",
-  "forecast": "早晚寒冷，高地及新界部分地区严寒。初时多云及有一两阵雨。日间渐转天晴干燥，最高气温约15度。吹清劲至强风程度北风，初时离岸及高地间中吹烈风。",
+  "situation": "强烈冬季季候风正为广东沿岸带来寒冷的天气。本港今早市区气温普遍下降至10度左右，而新界再低一两度。截至上午八时三十分，天文台录得最低气温10.3度，是入冬以来的最低纪录。此外，覆盖华南的云雨带正逐渐远离珠江口一带。",
+  "forecast": "早晚寒冷，高地及新界部分地区严寒。渐转天晴干燥，日间最高气温约14度。吹清劲至强风程度北风，初时离岸及高地间中吹烈风。",
   "updated": "08:00",
   "days": [
    {
     "date": "20261220",
     "week": "星期日",
-    "txt": "早晚寒冷。初时多云及有一两阵雨。日间渐转天晴干燥。",
-    "max": 15,
+    "txt": "早晚寒冷。渐转天晴干燥。",
+    "max": 14,
     "min": 10,
     "psr": "低"
    },
@@ -145,10 +146,10 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "05:50"
+  "fndUpdated": "08:50"
  },
  "tunnel": {
-  "updated": "06:24",
+  "updated": "09:15",
   "rows": [
    {
     "key": "CH",
