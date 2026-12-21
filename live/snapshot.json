@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21 22:36",
+ "generated": "2026-12-22 06:19",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,16 +8,16 @@
  },
  "err": {},
  "crossing": {
-  "updated": "22:35",
+  "updated": "06:14",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "LSC",
@@ -41,10 +41,10 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "HYW",
@@ -76,21 +76,21 @@
   ]
  },
  "weather": {
-  "temp": 14,
-  "humidity": 71,
+  "temp": 15,
+  "humidity": 66,
   "uv": null,
   "uvDesc": null,
   "warnings": [
    "寒冷天气警告"
   ],
-  "situation": "冬季季候风正影响广东。同时，覆盖南海北部的一道云带正逐渐靠近广东沿岸。",
-  "forecast": "渐转多云。明早市区最低气温约13度，新界普遍寒冷，气温再低几度。日间短暂时间有阳光，最高气温约19度。吹和缓至清劲东北风，明日初时离岸及高地间中吹强风。",
+  "situation": "冬季季候风正为广东带来寒冷的天气。本港方面，今早新界气温普遍下降至12度以下。同时，一道云带覆盖南海北部及广东沿岸。",
+  "forecast": "大致多云。早上新界普遍寒冷。日间短暂时间有阳光，最高气温约19度。吹和缓至清劲北至东北风。",
   "updated": "08:00",
   "days": [
    {
     "date": "20261222",
     "week": "星期二",
-    "txt": "渐转多云。日间短暂时间有阳光。",
+    "txt": "大致多云。日间短暂时间有阳光。",
     "max": 19,
     "min": 13,
     "psr": "低"
@@ -144,32 +144,32 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "16:30"
+  "fndUpdated": "04:50"
  },
  "tunnel": {
-  "updated": "22:36",
+  "updated": "06:19",
   "rows": [
    {
     "key": "CH",
     "name": "红隧",
     "dest": "往红磡",
-    "min": "7",
-    "txt": "繁忙",
-    "lv": "warn"
+    "min": "4",
+    "txt": "畅通",
+    "lv": "ok"
    },
    {
     "key": "EH",
     "name": "东隧",
     "dest": "往九龙东",
-    "min": "11",
-    "txt": "繁忙",
-    "lv": "warn"
+    "min": "8",
+    "txt": "畅通",
+    "lv": "ok"
    },
    {
     "key": "WH",
     "name": "西隧",
     "dest": "往西九龙",
-    "min": "11",
+    "min": "9",
     "txt": "畅通",
     "lv": "ok"
    }
