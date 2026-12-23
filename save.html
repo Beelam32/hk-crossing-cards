@@ -58,15 +58,16 @@ h1 span{color:var(--accent)}
   <h1>香港活动日历 · <span>存图中心</span></h1>
   <div class="tip">
     <b>存图方法：</b>用手机浏览器（Safari / Chrome）打开 → 长按图片 → <span class="step">存储到照片</span>。
-    <br>点图片可放大，放大后长按一样存得到。所有卡图永久喺呢度，唔使逐次 email。
+    <br>点图片可放大，放大后长按一样存得到。若长按没有反应，点「打开原图」，再长按图片储存。
+    <br>所有卡图永久喺呢度，唔使逐次 email。
   </div>
 </header>
 <input id="q" class="search" type="search" placeholder="搜索卡名 / 日期，例如 跨年、nye、20261231、鹤咀">
 <div class="meta" id="meta">载入中…</div>
 <div id="list"></div>
 <div class="foot">
-  图片来自 hk-crossing-cards 图库（raw 直链）· 封面 AI 示意图已标注非实拍<br>
-  数据来自 manifest.json · 每秒自动检查更新
+  图片来自 hk-crossing-cards 图库（同源直链）· 封面 AI 示意图已标注非实拍<br>
+  数据来自 manifest.json · 打开页面时自动检查更新
 </div>
 </div>
 
@@ -74,10 +75,11 @@ h1 span{color:var(--accent)}
   <span class="close" id="lbc">✕</span>
   <img id="lbi" src="" alt="">
   <div class="hint">长按图片 → 存储到照片　·　点 ✕ 返回</div>
+  <a id="lbo" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;padding:9px 18px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);text-decoration:none">打开原图</a>
 </div>
 
 <script>
-const RAW = 'https://raw.githubusercontent.com/Beelam32/hk-crossing-cards/main/';
+const RAW = 'https://beelam32.github.io/hk-crossing-cards/';
 const MURL = 'https://beelam32.github.io/hk-crossing-cards/manifest.json';
 let DATA = null;
 
@@ -122,9 +124,9 @@ function load(){
 }
 
 document.getElementById('q').addEventListener('input',e=>render(e.target.value));
-const lb=document.getElementById('lb'), lbi=document.getElementById('lbi');
-function zoom(ev,src){ ev.preventDefault(); lbi.src=src; lb.classList.add('on'); }
-document.getElementById('lbc').onclick=()=>{lb.classList.remove('on');lbi.src='';};
+const lb=document.getElementById('lb'), lbi=document.getElementById('lbi'), lbo=document.getElementById('lbo');
+function zoom(ev,src){ ev.preventDefault(); lbi.src=src; lbo.href=src; lb.classList.add('on'); }
+document.getElementById('lbc').onclick=()=>{lb.classList.remove('on');lbi.src='';lbo.href='#';};
 lb.onclick=(e)=>{ if(e.target===lb){lb.classList.remove('on');lbi.src='';} };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');lbi.src='';}});
 load();
