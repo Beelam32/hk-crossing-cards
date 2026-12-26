@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 23:01",
+ "generated": "2026-12-27 03:31",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,16 +8,16 @@
  },
  "err": {},
  "crossing": {
-  "updated": "22:59",
+  "updated": "03:25",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "LSC",
@@ -41,10 +41,10 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "畅通",
-    "arrLv": "ok",
-    "depTxt": "畅通",
-    "depLv": "ok"
+    "arrTxt": "未开闸",
+    "arrLv": "off",
+    "depTxt": "未开闸",
+    "depLv": "off"
    },
    {
     "code": "HYW",
@@ -76,8 +76,8 @@
   ]
  },
  "weather": {
-  "temp": 11,
-  "humidity": 34,
+  "temp": 10,
+  "humidity": 38,
   "uv": null,
   "uvDesc": null,
   "warnings": [
@@ -86,14 +86,14 @@
    "强烈季候风信号",
    "火灾危险警告"
   ],
-  "situation": "强烈冬季季候风正为广东沿岸带来寒冷及非常干燥的天气。同时，覆盖广东西部的云带逐渐转薄。",
-  "forecast": "今晚及明早寒冷，市区最低气温约9度，新界严寒，高地气温显著较低。天气非常干燥。初时大致多云，晚间渐转天晴，明日日间最高气温约15度。吹和缓至清劲北至东北风，初时离岸吹强风，高地达烈风程度。",
+  "situation": "强烈冬季季候风正为广东沿岸带来寒冷及非常干燥的天气。同时，覆盖该区的云带逐渐转薄。",
+  "forecast": "早上寒冷，市区最低气温约9度，新界严寒，高地气温显著较低。渐转天晴，天气非常干燥。日间最高气温约15度。吹和缓至清劲北至东北风，初时离岸吹强风，高地达烈风程度。",
   "updated": "08:00",
   "days": [
    {
     "date": "20261227",
     "week": "星期日",
-    "txt": "早上寒冷。大致天晴及非常干燥。",
+    "txt": "早上寒冷。渐转天晴，天气非常干燥。",
     "max": 15,
     "min": 9,
     "psr": "低"
@@ -147,16 +147,16 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "19:50"
+  "fndUpdated": "00:00"
  },
  "tunnel": {
-  "updated": "23:01",
+  "updated": "03:30",
   "rows": [
    {
     "key": "CH",
     "name": "红隧",
     "dest": "往红磡",
-    "min": "5",
+    "min": "4",
     "txt": "畅通",
     "lv": "ok"
    },
@@ -164,7 +164,7 @@
     "key": "EH",
     "name": "东隧",
     "dest": "往九龙东",
-    "min": "9",
+    "min": "8",
     "txt": "畅通",
     "lv": "ok"
    },
