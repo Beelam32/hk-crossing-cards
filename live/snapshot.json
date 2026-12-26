@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27 03:31",
+ "generated": "2026-12-27 07:15",
  "ok": {
   "crossing": true,
   "weather": true,
@@ -8,25 +8,25 @@
  },
  "err": {},
  "crossing": {
-  "updated": "03:25",
+  "updated": "07:09",
   "rows": [
    {
     "code": "LWS",
     "name": "罗湖",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "LSC",
     "name": "福田",
     "hours": "06:30–22:30",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HGP",
@@ -41,28 +41,28 @@
     "code": "SBC",
     "name": "深圳湾",
     "hours": "06:30–24:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HYW",
     "name": "莲塘",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "MKT",
     "name": "文锦渡",
     "hours": "07:00–22:00",
-    "arrTxt": "未开闸",
-    "arrLv": "off",
-    "depTxt": "未开闸",
-    "depLv": "off"
+    "arrTxt": "畅通",
+    "arrLv": "ok",
+    "depTxt": "畅通",
+    "depLv": "ok"
    },
    {
     "code": "HZM",
@@ -76,8 +76,8 @@
   ]
  },
  "weather": {
-  "temp": 10,
-  "humidity": 38,
+  "temp": 9,
+  "humidity": 36,
   "uv": null,
   "uvDesc": null,
   "warnings": [
@@ -86,8 +86,8 @@
    "强烈季候风信号",
    "火灾危险警告"
   ],
-  "situation": "强烈冬季季候风正为广东沿岸带来寒冷及非常干燥的天气。同时，覆盖该区的云带逐渐转薄。",
-  "forecast": "早上寒冷，市区最低气温约9度，新界严寒，高地气温显著较低。渐转天晴，天气非常干燥。日间最高气温约15度。吹和缓至清劲北至东北风，初时离岸吹强风，高地达烈风程度。",
+  "situation": "强烈冬季季候风正影响广东沿岸。本港今早天气寒冷，大部分地区气温下降至9度左右，而高地气温显著较低，新界部分地区严寒。截至上午六时三十分，天文台录得最低气温9.0度，是入冬以来的最低纪录。",
+  "forecast": "早上寒冷，新界严寒，高地气温显著较低。渐转天晴，天气非常干燥。日间最高气温约15度。吹和缓至清劲北至东北风，初时离岸及高地间中吹强风。",
   "updated": "08:00",
   "days": [
    {
@@ -147,10 +147,10 @@
     "psr": "低"
    }
   ],
-  "fndUpdated": "00:00"
+  "fndUpdated": "04:50"
  },
  "tunnel": {
-  "updated": "03:30",
+  "updated": "07:15",
   "rows": [
    {
     "key": "CH",
