@@ -49,6 +49,7 @@ ACCENTS = {
 #       title   : 当页主题大标题（一页多活动只写一个总标题）
 #       sub     : 当页副标题
 #       accent  : 强调色名（sea/gold/coral/green/purple/amber）
+#       toc_name / toc_detail : 可选，封面目录用短名／亮点；缺省自动取标题与首项资料
 #       items   : [(序号, 活动名, 日期, 几点完结, 地铁出口, 看点/票价), ...]
 #       points  : [(地图短标签, lat, lon, 地铁出口), ...]  与 items 序号对应
 DEMO_SPEC = {
@@ -125,8 +126,8 @@ def build_from_spec(spec, out_prefix="output/event_guide", validate=True):
     toc = []
     for i, pg in enumerate(pages, 2):
         first = pg["items"][0]
-        name = pg["title"].replace("\n", "＋")
-        detail = "%s · %s" % (first[2], first[5] or pg.get("sub", ""))
+        name = pg.get("toc_name") or pg["title"].replace("\n", "＋")
+        detail = pg.get("toc_detail") or ("%s · %s" % (first[2], first[5] or pg.get("sub", "")))
         toc.append((i, name, detail))
     cover = render_cover(
         kicker=spec.get("kicker", ""),
