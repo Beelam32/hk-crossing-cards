@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>香港活动总表 · 142 个活动</title>
+<style>
+:root{--bg:#0d1320;--panel:#182134;--panel2:#202b42;--line:#2d3b56;--txt:#eef2f8;--soft:#b7c5dc;--muted:#8595b0;--gold:#f0c466;--blue:#56b2d6;--green:#6cc68a;--red:#f08276;--purple:#b094f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:0 0 40px}
+header{background:linear-gradient(135deg,#16233b,#0d1320);border-bottom:1px solid var(--line);padding:22px 16px 18px}
+.wrap{max-width:960px;margin:0 auto}
+h1{margin:0 0 4px;font-size:24px;color:var(--gold)}
+.sub{color:var(--soft);font-size:13px}
+.sub a{color:var(--blue);text-decoration:none;margin-left:10px;border:1px solid var(--line);padding:2px 8px;border-radius:12px;display:inline-block}
+.ctrl{position:sticky;top:0;z-index:5;background:rgba(13,19,32,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;max-width:960px;margin:0 auto}
+input,select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+input{flex:1;min-width:180px}
+button{background:var(--panel2);color:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+button.on{background:var(--gold);color:#101726;border-color:var(--gold);font-weight:700}
+.stats{max-width:960px;margin:14px auto 0;padding:0 16px;color:var(--muted);font-size:13px}
+#list{max-width:960px;margin:0 auto;padding:12px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:12px}
+.card .dates{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.3px}
+.card h2{margin:4px 0 8px;font-size:18px;line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:12px;padding:2px 9px;border-radius:20px;background:var(--panel2);color:var(--soft);border:1px solid var(--line)}
+.tag.hot{background:rgba(240,196,102,.14);color:var(--gold);border-color:rgba(240,196,102,.4)}
+.meta{font-size:14px;color:var(--soft);margin:3px 0}
+.meta b{color:var(--muted);font-weight:600;margin-right:6px}
+.desc{font-size:14px;color:var(--soft);background:var(--panel2);border-left:3px solid var(--blue);border-radius:6px;padding:9px 11px;margin:9px 0;white-space:pre-wrap}
+.none{font-size:13px;color:var(--muted);font-style:italic;margin:6px 0}
+.links{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+.links a{font-size:13px;color:var(--blue);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+.state{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;margin-left:8px}
+.state.live{background:rgba(108,198,138,.16);color:var(--green)}
+.state.future{background:rgba(86,178,214,.16);color:var(--blue)}
+.state.past{background:rgba(133,149,176,.16);color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 16px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>香港活动总表 · 142 个活动</h1>
+<div class="sub">来源：香港旅游发展局活动日历 <span id="upd"></span>
+<a href="save.html">返回存图中心</a></div>
+</div></header>
+<div class="ctrl"><div class="row">
+<input id="q" placeholder="搜活动名 / 地点 / 主办 / 关键词">
+<select id="cat"><option value="">全部分类</option></select>
+<select id="sort"><option value="start">由近至远（开始日）</option><option value="end">最快结束优先</option><option value="title">按名称</option></select>
+</div><div class="row" style="margin-top:8px">
+<button data-state="all" class="on">全部</button>
+<button data-state="live">进行中</button>
+<button data-state="future">未开始</button>
+<button data-state="past">已结束</button>
+</div></div>
+<div class="stats" id="stats">载入中…</div>
+<div id="list"></div>
+<footer>票价、开放时间与交通以各主办方当日公布为准 · 手机长按文字可复制</footer>
+<script>
+const TODAY='2026-12-28';
+let EV=[];
+function ds(x){return (x||'').slice(0,10)}
+function txt(s){return (s||'').replace(/<br\s*\/?>/gi,' / ').replace(/&middot;/g,'·').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stateOf(e){const s=ds(e.start),en=ds(e.end);if(en&&en<TODAY)return 'past';if(s<=TODAY&&(!en||en>=TODAY))return 'live';return 'future'}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const cat=document.getElementById('cat').value;
+  const sort=document.getElementById('sort').value;
+  const st=document.querySelector('button[data-state].on').dataset.state;
+  let a=EV.filter(e=>{
+    if(st!=='all'&&stateOf(e)!==st)return false;
+    if(cat&&!(e.categories||[]).includes(cat))return false;
+    if(q){const hay=[e.title,e.addr,(e.organizers||[]).join(' '),(e.description||''),(e.categories||[]).join(' ')].join(' ').toLowerCase();if(!hay.includes(q))return false}
+    return true;
+  });
+  a.sort((x,y)=>sort==='end'?ds(x.end).localeCompare(ds(y.end)):sort==='title'?x.title.localeCompare(y.title,'zh'):ds(x.start).localeCompare(ds(y.start))||ds(x.end).localeCompare(ds(y.end)));
+  const live=EV.filter(e=>stateOf(e)==='live').length,fut=EV.filter(e=>stateOf(e)==='future').length,past=EV.filter(e=>stateOf(e)==='past').length;
+  document.getElementById('stats').textContent='共 '+EV.length+' 个活动 · 进行中 '+live+' · 未开始 '+fut+' · 已结束 '+past+' ｜ 当前显示 '+a.length+' 个';
+  const box=document.getElementById('list');
+  box.innerHTML=a.map(e=>{
+    const stt=stateOf(e),lab=stt==='live'?'进行中':stt==='future'?'未开始':'已结束';
+    const d=txt(e.description),addr=txt(e.addr);
+    let web='';
+    if(e.website&&/^https?:\/\//i.test(e.website))web='<a href="'+esc(e.website)+'" target="_blank" rel="noopener">活动官网 ↗</a>';
+    if(e.pageUrl)web+='<a href="'+esc(e.pageUrl)+'" target="_blank" rel="noopener">旅发局详情 ↗</a>';
+    return '<article class="card"><div class="dates">'+esc(ds(e.start))+' ~ '+esc(ds(e.end))+'<span class="state '+stt+'">'+lab+'</span></div>'
+      +'<h2>'+esc(e.title)+'</h2><div class="tags">'
+      +(e.categories||[]).map(c=>'<span class="tag'+(c==='圣诞节'?' hot':'')+'">'+esc(c)+'</span>').join('')
+      +'</div><div class="meta"><b>地点</b>'+esc(addr||'未列，见官网')+'</div>'
+      +(e.organizers&&e.organizers.length?'<div class="meta"><b>主办</b>'+esc(e.organizers.join('／'))+'</div>':'')
+      +(d?'<div class="desc">'+esc(d.slice(0,420))+(d.length>420?'…':'')+'</div>':'<div class="none">（旅发局未提供活动简介，点下方详情查看）</div>')
+      +'<div class="links">'+web+'</div></article>';
+  }).join('')||'<div class="card">没有符合的活动，试试换个关键词。</div>';
+}
+fetch('events.json').then(r=>r.json()).then(j=>{
+  EV=j.events||[];
+  document.getElementById('upd').textContent='· 更新 '+txt(j.generated||'');
+  const cats=[...new Set(EV.flatMap(e=>e.categories||[]))].sort((a,b)=>a.localeCompare(b,'zh'));
+  const sel=document.getElementById('cat');
+  cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
+  render();
+}).catch(err=>{document.getElementById('stats').textContent='载入失败：'+err.message});
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('cat').addEventListener('change',render);
+document.getElementById('sort').addEventListener('change',render);
+document.querySelectorAll('button[data-state]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('button[data-state]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');render();
+}));
+</script>
+</body>
+</html>
