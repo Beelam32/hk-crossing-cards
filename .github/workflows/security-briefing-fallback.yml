@@ -1,0 +1,37 @@
+name: Security Briefing Fallback
+
+on:
+  schedule:
+    - cron: '10 1 * * *'   # 09:10 HKT；GitHub 排程可能延遲，只作保底，不作主引擎
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: security-briefing-fallback
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate fallback JSON from official GovCERT alerts
+        run: python security-briefing/fallback.py security-briefing/daily-threat-data.json
+
+      - name: Validate JSON
+        run: python -c "import json; d=json.load(open('security-briefing/daily-threat-data.json',encoding='utf-8')); assert d['date'] and 'news' in d and 'health' in d; print('JSON OK', d['date'], d['verdict'])"
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add security-briefing/daily-threat-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "security briefing fallback: $(date -u +%F) [skip ci]"
+            git push
+          else
+            echo "No change to commit"
+          fi
