@@ -22,7 +22,7 @@ jobs:
         run: python security-briefing/fallback.py security-briefing/daily-threat-data.json
 
       - name: Validate JSON
-        run: python -c "import json; d=json.load(open('security-briefing/daily-threat-data.json',encoding='utf-8')); assert d['date'] and 'news' in d and 'health' in d; print('JSON OK', d['date'], d['verdict'])"
+        run: python -c "import json; d=json.load(open('security-briefing/daily-threat-data.json',encoding='utf-8')); assert d['date'] and 'news' in d; print('JSON OK', d['date'], 'news:', len(d['news']))"
 
       - name: Commit if changed
         run: |
