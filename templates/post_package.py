@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""post_package.py — 「一封 email 整合包」通用交付（2026-12-28 Fung 拍板固化）
+"""post_package.py — 卡图整合包通用交付（2026-12-30 Fung 拍板三通道）
 
 一套卡定稿后，唔使再分 email 附件／WxPusher／置顶留言多处夹：
-一封 email 齐晒 原图附件＋图序＋小红书正文＋置顶留言＋留言应对＋后续排期。
+  · email   = **原图主通道**（一封整合包：原图附件＋图序＋正文＋置顶＋留言应对）
+  · WxPusher = **纯文字提醒**（正文＋置顶＋附件提示；零 <a href>/<copy>/<img>）
+  · Telegram = **备份**（按序送原图＋文案文字；失败唔影响主交付）
+
+通用入口 `deliver_post_package()` 一次过行齐三路；`send_post_package()`
+保留做单封 email 交付（向后兼容舊 call sites）。
 
 用法（Python）：
     from post_package import send_post_package
@@ -99,6 +104,95 @@ def send_post_package(title, pkg_dir, files, captions=None, pin=None,
                          extra=extra, subject_prefix=subject_prefix)
 
 
+def build_wx_text(title, files, body, pin, extra=None):
+    """WxPusher 纯文字提醒：有文案＋置顶＋附件提示，零可按元素。"""
+    lines = ["【%s】" % title, "",
+             "共 %d 张原图已作为邮件附件寄出，请在邮箱点附件存入相册。" % len(files)]
+    if body:
+        lines += ["", "【小红书正文】", body]
+    if pin:
+        lines += ["", "【置顶留言】", pin]
+    if extra:
+        lines += ["", extra]
+    return "\n".join(lines)
+
+
+def send_wx_reminder(title, pkg_dir, files, captions=None, pin=None,
+                     extra=None, dry_run=False):
+    """WxPusher 只推文案（零按钮／零链接／零图片），回 True/False。"""
+    body, pin_md, _faq = read_package(pkg_dir)
+    pin = pin if pin is not None else pin_md
+    text = build_wx_text(title, files, body, pin, extra=extra)
+    if dry_run:
+        print("[WX] dry-run，不推送（%d 字）" % len(text))
+        return True
+    import wa_push
+    ok, logs = wa_push._wx_send(text, subject="【文案提醒】" + title[:40],
+                                link_url=None)
+    for ln in (logs or "").rstrip().splitlines()[-3:]:
+        print("  [WX]", str(ln)[:150])
+    return bool(ok)
+
+
+def backup_telegram(title, pkg_dir, files, captions=None, pin=None,
+                    body=None, dry_run=False):
+    """Telegram 备份：按序送原图＋文案文字。永不抛错，回 True/False/None。"""
+    if dry_run:
+        print("[TG] dry-run，不备份（%d 张）" % len(files))
+        return True
+    try:
+        import time
+        import telegram_push as tg
+    except Exception as e:                       # noqa: BLE001
+        print("[TG] 备份跳过（载入失败）：%s" % e)
+        return None
+    try:
+        _body, pin_md, _faq = read_package(pkg_dir)
+        body = body if body is not None else _body
+        pin = pin if pin is not None else pin_md
+        caps = captions or [""] * len(files)
+        for i, f in enumerate(files, 1):
+            p = _abs(f)
+            cap = caps[i - 1] if i <= len(caps) else ""
+            tg.send_photo(p, "【%s】%d/%d %s" % (title[:40], i, len(files), cap))
+            time.sleep(0.4)
+        # Telegram 单条文字上限 4096 字；过长拆开
+        txt = "【%s · 文案备份】\n\n%s" % (title, body)
+        if pin:
+            txt += "\n\n【置顶留言】\n" + pin
+        cid = tg.get_chat_id()
+        for k in range(0, len(txt), 3800):
+            tg._api("sendMessage", data={"chat_id": cid, "text": txt[k:k + 3800]})
+            time.sleep(0.3)
+        print("[TG] 备份完成：%d 张原图＋文案" % len(files))
+        return True
+    except Exception as e:                       # noqa: BLE001
+        print("[TG] 备份失败（不影响 email 主交付）：%s" % e)
+        return False
+
+
+def deliver_post_package(title, pkg_dir, files, captions=None, pin=None,
+                         extra=None, subject_prefix="【今日发帖整合包】",
+                         dry_run=False, wx=True, telegram=True):
+    """一次过行齐三通道：email 原图（主）→ WxPusher 文案 → Telegram 备份。
+
+    回 {"email": bool, "wx": bool|None, "telegram": bool|None}。
+    """
+    email_ok = send_post_package(title, pkg_dir, files, captions=captions,
+                                 pin=pin, extra=extra,
+                                 subject_prefix=subject_prefix,
+                                 dry_run=dry_run)
+    wx_ok = (send_wx_reminder(title, pkg_dir, files, captions=captions,
+                              pin=pin, extra=extra, dry_run=dry_run)
+             if wx else None)
+    tg_ok = (backup_telegram(title, pkg_dir, files, captions=captions,
+                             pin=pin, dry_run=dry_run)
+             if telegram else None)
+    res = {"email": email_ok, "wx": wx_ok, "telegram": tg_ok}
+    print("[DELIVER]", title[:30], res)
+    return res
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
 
@@ -117,9 +211,13 @@ def main(argv=None):
             files.append(argv[i])
             i += 1
     title = _arg("--title", key)
-    ok = send_post_package(title, os.path.join("xhs", key), files,
-                           extra=_arg("--extra") or None,
-                           dry_run="--dry-run" in argv)
+    args = (title, os.path.join("xhs", key), files)
+    kwargs = dict(extra=_arg("--extra") or None,
+                  dry_run="--dry-run" in argv)
+    if "--deliver" in argv:
+        res = deliver_post_package(*args, **kwargs)
+        return 0 if res["email"] else 1
+    ok = send_post_package(*args, **kwargs)
     return 0 if ok else 1
 
 
