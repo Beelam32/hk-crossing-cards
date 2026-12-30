@@ -2,8 +2,9 @@
 """post_package.py — 卡图整合包通用交付（2026-12-30 Fung 拍板三通道）
 
 一套卡定稿后，唔使再分 email 附件／WxPusher／置顶留言多处夹：
-  · email   = **原图主通道**（一封整合包：原图附件＋图序＋正文＋置顶＋留言应对）
-  · WxPusher = **纯文字提醒**（正文＋置顶＋附件提示；零 <a href>/<copy>/<img>）
+  · email    = **原图主通道**（一封整合包：原图附件＋图序＋正文＋置顶＋留言应对）
+  · WxPusher = **文案＋蓝色开图按钮**（12-07 原版极简格式：零 <img>/<copy>，
+               每条 raw 先验 200 先送；兼带官方 url 字段做「查看链接」后备）
   · Telegram = **备份**（按序送原图＋文案文字；失败唔影响主交付）
 
 通用入口 `deliver_post_package()` 一次过行齐三路；`send_post_package()`
@@ -117,18 +118,91 @@ def build_wx_text(title, files, body, pin, extra=None):
     return "\n".join(lines)
 
 
+def _esc(s):
+    return (s.replace("&", "&amp;").replace('"', "&quot;")
+             .replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def _gallery_rel(local_path):
+    """本機檔 → 圖庫 rel path（output/ 或 xhs/<key>/）。"""
+    p = os.path.abspath(_abs(local_path))
+    try:
+        rel = os.path.relpath(p, HERE).replace(os.sep, "/")
+        if rel.startswith(("output/", "xhs/")):
+            return rel
+    except ValueError:
+        pass
+    return "output/" + os.path.basename(p)
+
+
+def build_wx_button_html(title, cards, body, pin, tip=None):
+    """復刻 12-07 實測可按格式：零 <img>／零 <copy>，淨藍色 <a href> 掣。
+
+    2026-12-30 Fung 實測「原版都 ok」→ 正式復活。唔好塞 <img>／<copy>／
+    裝飾 div，否則 12-28 實測會「按落無反應」。
+    """
+    if tip is None:
+        tip = ("撳藍色掣 → 開到 1080×1440 原圖 → 長按「儲存影像」；"
+               "原圖亦已作為郵件附件寄出，可直接喺郵件存入相簿。")
+    p = [
+        '<div style="font-family:-apple-system,BlinkMacSystemFont,\'PingFang SC\','
+        'sans-serif;font-size:15px;line-height:1.65;background:#0f1216;padding:14px 12px 18px;'
+        'border-radius:12px;color:#e9eef5">',
+        '<div style="font-size:19px;font-weight:700;line-height:1.35;color:#ffffff;'
+        'margin-bottom:4px">%s</div>' % _esc(title),
+        '<div style="font-size:13px;color:#9fb0c4;margin-bottom:14px">'
+        '%d 张图 · 撳掣喺 Safari 開圖，長按存相簿</div>' % len(cards),
+        '<div style="background:#1a2230;color:#bcd0e6;padding:10px 12px;border-radius:9px;'
+        'font-size:13px;line-height:1.6;margin-bottom:14px">%s</div>' % _esc(tip),
+    ]
+    for i, (url, cap) in enumerate(cards, 1):
+        p.append('<div style="margin:0 0 10px">'
+                 '<a href="%s" style="display:inline-block;background:#2b6cb0;color:#ffffff;'
+                 'padding:10px 16px;border-radius:8px;text-decoration:none;font-size:15px;'
+                 'font-weight:600">撳呢度開 %d／%d · %s</a></div>'
+                 % (url, i, len(cards), _esc(cap)))
+    p.append('<div style="height:1px;background:#26303c;margin:16px 0 12px"></div>')
+    p.append('<div style="font-size:13px;font-weight:600;color:#7fd1a8;margin-bottom:8px">'
+             '发帖文案（直接 copy）</div>')
+    p.append('<div style="white-space:pre-wrap;background:#161a20;color:#e9eef5;'
+             'padding:14px 14px;border-radius:10px;font-size:14px;line-height:1.7">%s</div>'
+             % _esc(body))
+    if pin:
+        p.append('<div style="white-space:pre-wrap;background:#161a20;color:#c9d4e0;'
+                 'padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.65;'
+                 'margin-top:10px">%s</div>' % _esc(pin))
+    p.append('</div>')
+    html = "".join(p)
+    assert "<img" not in html and "<copy" not in html and "<a href" in html
+    return html
+
+
 def send_wx_reminder(title, pkg_dir, files, captions=None, pin=None,
-                     extra=None, dry_run=False):
-    """WxPusher 只推文案（零按钮／零链接／零图片），回 True/False。"""
+                     extra=None, dry_run=False, buttons=True):
+    """WxPusher 推文案＋12-07 原版蓝色开图掣；buttons=False 退回纯文字。"""
     body, pin_md, _faq = read_package(pkg_dir)
     pin = pin if pin is not None else pin_md
+    caps = captions or [""] * len(files)
     text = build_wx_text(title, files, body, pin, extra=extra)
     if dry_run:
-        print("[WX] dry-run，不推送（%d 字）" % len(text))
+        print("[WX] dry-run，不推送（%d 字，buttons=%s）" % (len(text), buttons))
         return True
     import wa_push
-    ok, logs = wa_push._wx_send(text, subject="【文案提醒】" + title[:40],
-                                link_url=None)
+    html, link_url = None, None
+    if buttons:
+        import link_push
+        cards = []
+        for i, f in enumerate(files, 1):
+            rel = _gallery_rel(f)
+            u = link_push.ensure_link(rel, _abs(f))
+            cap = caps[i - 1] if i <= len(caps) else ""
+            cards.append((u, cap))
+        html = build_wx_button_html(title, cards, body, pin)
+        link_url = cards[0][0]
+        print("[WX] 12-07 原版按鈕：%d 個，raw 全部驗 200，HTML %d bytes"
+              % (len(cards), len(html.encode("utf-8"))))
+    ok, logs = wa_push._wx_send(text, subject="【可按】" + title[:36],
+                                html=html, link_url=link_url)
     for ln in (logs or "").rstrip().splitlines()[-3:]:
         print("  [WX]", str(ln)[:150])
     return bool(ok)
