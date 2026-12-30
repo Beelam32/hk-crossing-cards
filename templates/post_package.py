@@ -53,7 +53,9 @@ def _section(md, heading):
 
 
 def read_package(pkg_dir):
-    """读出帖包目录 → (body, pin, faq_block)。"""
+    """读出帖包目录 → (body, pin, faq_block)；pkg_dir 为空回空值。"""
+    if not pkg_dir:
+        return "", "", ""
     d = _abs(pkg_dir)
     body_p = os.path.join(d, "文案.txt")
     md_p = os.path.join(d, "出帖包.md")
@@ -85,19 +87,20 @@ def build_email_text(title, files, captions, body, pin, extra):
 
 def send_post_package(title, pkg_dir, files, captions=None, pin=None,
                       extra=None, subject_prefix="【今日发帖整合包】",
-                      dry_run=False):
-    """一封 email 整合交付；回 True/False。"""
-    body, pin_md, faq = read_package(pkg_dir)
+                      dry_run=False, body=None):
+    """一封 email 整合交付；回 True/False。body 可由呼叫方直接傳入。"""
+    body_pkg, pin_md, faq = read_package(pkg_dir)
+    body = body if body is not None else body_pkg
     pin = pin if pin is not None else pin_md
     caps = captions or [""] * len(files)
     if extra is None:
         extra = (("【留言应对（备查）】\n" + faq + "\n\n") if faq else "") + DEFAULT_EXTRA
     mail_text = build_email_text(title, files, caps, body, pin, extra)
-    # 本地备份整合内容，方便日后翻查
-    bk = os.path.join(_abs(pkg_dir), "整合邮件正文.txt")
-    os.makedirs(os.path.dirname(bk), exist_ok=True)
-    io.open(bk, "w", encoding="utf-8").write(mail_text)
-    print("[PACKAGE] 正文备份：%s（%d 字）" % (bk, len(mail_text)))
+    if pkg_dir:
+        bk = os.path.join(_abs(pkg_dir), "整合邮件正文.txt")
+        os.makedirs(os.path.dirname(bk), exist_ok=True)
+        io.open(bk, "w", encoding="utf-8").write(mail_text)
+        print("[PACKAGE] 正文备份：%s（%d 字）" % (bk, len(mail_text)))
     if dry_run:
         print("[PACKAGE] dry-run，不寄出")
         return True
@@ -178,9 +181,10 @@ def build_wx_button_html(title, cards, body, pin, tip=None):
 
 
 def send_wx_reminder(title, pkg_dir, files, captions=None, pin=None,
-                     extra=None, dry_run=False, buttons=True):
+                     extra=None, dry_run=False, buttons=True, body=None):
     """WxPusher 推文案＋12-07 原版蓝色开图掣；buttons=False 退回纯文字。"""
-    body, pin_md, _faq = read_package(pkg_dir)
+    body_pkg, pin_md, _faq = read_package(pkg_dir)
+    body = body if body is not None else body_pkg
     pin = pin if pin is not None else pin_md
     caps = captions or [""] * len(files)
     text = build_wx_text(title, files, body, pin, extra=extra)
@@ -246,20 +250,20 @@ def backup_telegram(title, pkg_dir, files, captions=None, pin=None,
 
 def deliver_post_package(title, pkg_dir, files, captions=None, pin=None,
                          extra=None, subject_prefix="【今日发帖整合包】",
-                         dry_run=False, wx=True, telegram=True):
-    """一次过行齐三通道：email 原图（主）→ WxPusher 文案 → Telegram 备份。
+                         dry_run=False, wx=True, telegram=True, body=None):
+    """一次过行齐三通道：email 原图（主）→ WxPusher 文案＋蓝掣 → Telegram 备份。
 
     回 {"email": bool, "wx": bool|None, "telegram": bool|None}。
     """
     email_ok = send_post_package(title, pkg_dir, files, captions=captions,
                                  pin=pin, extra=extra,
                                  subject_prefix=subject_prefix,
-                                 dry_run=dry_run)
+                                 dry_run=dry_run, body=body)
     wx_ok = (send_wx_reminder(title, pkg_dir, files, captions=captions,
-                              pin=pin, extra=extra, dry_run=dry_run)
+                              pin=pin, extra=extra, dry_run=dry_run, body=body)
              if wx else None)
     tg_ok = (backup_telegram(title, pkg_dir, files, captions=captions,
-                             pin=pin, dry_run=dry_run)
+                             pin=pin, dry_run=dry_run, body=body)
              if telegram else None)
     res = {"email": email_ok, "wx": wx_ok, "telegram": tg_ok}
     print("[DELIVER]", title[:30], res)
