@@ -191,12 +191,11 @@ def send_wx_reminder(title, pkg_dir, files, captions=None, pin=None,
     html, link_url = None, None
     if buttons:
         import link_push
-        cards = []
-        for i, f in enumerate(files, 1):
-            rel = _gallery_rel(f)
-            u = link_push.ensure_link(rel, _abs(f))
-            cap = caps[i - 1] if i <= len(caps) else ""
-            cards.append((u, cap))
+        rels = [_gallery_rel(f) for f in files]
+        urls = link_push.ensure_links_batch(
+            [(rel, _abs(f)) for rel, f in zip(rels, files)])
+        cards = [(urls[rel], caps[i - 1] if i <= len(caps) else "")
+                 for i, rel in enumerate(rels, 1)]
         html = build_wx_button_html(title, cards, body, pin)
         link_url = cards[0][0]
         print("[WX] 12-07 原版按鈕：%d 個，raw 全部驗 200，HTML %d bytes"
